@@ -4,8 +4,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import ru.fastdelivery.domain.common.currency.CurrencyFactory;
 import ru.fastdelivery.domain.common.currency.CurrencyPropertiesProvider;
-import ru.fastdelivery.usecase.TariffCalculateUseCase;
-import ru.fastdelivery.usecase.WeightPriceProvider;
+import ru.fastdelivery.properties.provider.CoordinateProperties;
+import ru.fastdelivery.usecase.*;
+import ru.fastdelivery.usecase.config.CoordsPropsUseCase;
 
 /**
  * Определение реализаций бинов для всех модулей приложения
@@ -19,7 +20,21 @@ public class Beans {
     }
 
     @Bean
-    public TariffCalculateUseCase tariffCalculateUseCase(WeightPriceProvider weightPriceProvider) {
-        return new TariffCalculateUseCase(weightPriceProvider);
+    public TariffCalculateUseCase tariffCalculateUseCase(WeightPriceProvider weightPriceProvider,
+                                                         VolumePriceProvider volumePriceProvider,
+                                                         RouteCalculator routeCalculator) {
+        return new TariffCalculateUseCase(weightPriceProvider, volumePriceProvider,
+                routeCalculator);
+    }
+
+    @Bean
+    public RouteCalculator routeCalculator(CoordinateProperties properties) {
+        CoordsPropsUseCase properiesUseCase = new CoordsPropsUseCase(
+                properties.latitudeMin(),
+                properties.latitudeMax(),
+                properties.longitudeMin(),
+                properties.longitudeMax()
+        );
+        return new RouteCalculatorImpl(properiesUseCase);
     }
 }

@@ -10,14 +10,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ru.fastdelivery.domain.common.coordinate.Coordinate;
 import ru.fastdelivery.domain.common.currency.CurrencyFactory;
+import ru.fastdelivery.domain.common.price.Price;
+import ru.fastdelivery.domain.common.volume.Volume;
 import ru.fastdelivery.domain.common.weight.Weight;
 import ru.fastdelivery.domain.delivery.pack.Pack;
 import ru.fastdelivery.domain.delivery.shipment.Shipment;
 import ru.fastdelivery.presentation.api.request.CalculatePackagesRequest;
-import ru.fastdelivery.presentation.api.request.CargoPackage;
 import ru.fastdelivery.presentation.api.response.CalculatePackagesResponse;
 import ru.fastdelivery.usecase.TariffCalculateUseCase;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/calculate/")
@@ -35,16 +39,24 @@ public class CalculateController {
     })
     public CalculatePackagesResponse calculate(
             @Valid @RequestBody CalculatePackagesRequest request) {
-        var packsWeights = request.packages().stream()
-                .map(CargoPackage::weight)
-                .map(Weight::new)
-                .map(Pack::new)
+
+        List<Pack> packages = request.packages()
+                .stream()
+                .map(cargoPackage -> {
+                    Weight weight = new Weight(cargoPackage.weight());
+                    Volume volume = new Volume(cargoPackage.length(),
+                            cargoPackage.width(), cargoPackage.height());
+                    return new Pack(weight, volume);
+                })
                 .toList();
 
-        var shipment = new Shipment(packsWeights, currencyFactory.create(request.currencyCode()));
-        var calculatedPrice = tariffCalculateUseCase.calc(shipment);
-        var minimalPrice = tariffCalculateUseCase.minimalPrice();
-        return new CalculatePackagesResponse(calculatedPrice, minimalPrice);
+        Coordinate origin = new Coordinate(request.origin().latitude(), request.origin().longitude());
+        Coordinate destination = new Coordinate(request.destination().latitude(), request.destination().longitude());
+
+        Shipment shipment = new Shipment(packages, currencyFactory.create(request.currencyCode()));
+        Price totalPrice = tariffCalculateUseCase.totalCalculate(shipment, origin, destination);
+        Price minPrice = tariffCalculateUseCase.minimalPrice();
+        return new CalculatePackagesResponse(totalPrice, minPrice);
     }
 }
 
