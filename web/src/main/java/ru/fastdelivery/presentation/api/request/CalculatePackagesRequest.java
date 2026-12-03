@@ -16,6 +16,16 @@ public record CalculatePackagesRequest(
 
         @Schema(description = "Трехбуквенный код валюты", example = "RUB")
         @NotNull
-        String currencyCode
+        String currencyCode,
+
+        @Schema(description = "Пункт отправления",
+                example = "[{\"latitude\": 55.446008, \"longitude\": 65.339151}]")
+        @NotNull
+        RouteCoordinate origin,
+
+        @Schema(description = "Пункт прибытия",
+                example = "[{\"latitude\": 73.398660, \"longitude\": 55.027532}]")
+        @NotNull
+        RouteCoordinate destination
 ) {
 }

@@ -39,6 +39,10 @@
             <artifactId>javax.inject</artifactId>
             <version>1</version>
         </dependency>
+        <dependency>
+            <groupId>org.locationtech.spatial4j</groupId>
+            <artifactId>spatial4j</artifactId>
+        </dependency>
 <!--       Test -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

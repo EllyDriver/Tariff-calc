@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ru.fastdelivery.domain.common.coordinate.Coordinate;
 import ru.fastdelivery.domain.common.currency.CurrencyFactory;
 import ru.fastdelivery.domain.common.price.Price;
 import ru.fastdelivery.domain.common.volume.Volume;
@@ -17,7 +18,6 @@ import ru.fastdelivery.domain.common.weight.Weight;
 import ru.fastdelivery.domain.delivery.pack.Pack;
 import ru.fastdelivery.domain.delivery.shipment.Shipment;
 import ru.fastdelivery.presentation.api.request.CalculatePackagesRequest;
-import ru.fastdelivery.presentation.api.request.CargoPackage;
 import ru.fastdelivery.presentation.api.response.CalculatePackagesResponse;
 import ru.fastdelivery.usecase.TariffCalculateUseCase;
 
@@ -50,10 +50,13 @@ public class CalculateController {
                 })
                 .toList();
 
+        Coordinate origin = new Coordinate(request.origin().latitude(), request.origin().longitude());
+        Coordinate destination = new Coordinate(request.destination().latitude(), request.destination().longitude());
+
         Shipment shipment = new Shipment(packages, currencyFactory.create(request.currencyCode()));
-        Price price = tariffCalculateUseCase.calc(shipment);
+        Price totalPrice = tariffCalculateUseCase.totalCalculate(shipment, origin, destination);
         Price minPrice = tariffCalculateUseCase.minimalPrice();
-        return new CalculatePackagesResponse(price, minPrice);
+        return new CalculatePackagesResponse(totalPrice, minPrice);
     }
 }
 
