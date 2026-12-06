@@ -22,10 +22,10 @@ class RouteCalculatorImplTest {
     @Test
     @DisplayName("Вычисляет расстояние между корректными координатами")
     void whenCoordinatesAreWithinBounds_thenReturnsDistanceInKilometers() {
-        Coordinate origin = new Coordinate(BigDecimal.valueOf(55), BigDecimal.valueOf(37));
+        Coordinate departure = new Coordinate(BigDecimal.valueOf(55), BigDecimal.valueOf(37));
         Coordinate destination = new Coordinate(BigDecimal.valueOf(56), BigDecimal.valueOf(38));
 
-        BigDecimal distance = routeCalculator.calculate(origin, destination);
+        BigDecimal distance = routeCalculator.calculate(departure, destination);
 
         assertThat(distance.doubleValue()).isBetween(120.0, 140.0);
     }
@@ -33,22 +33,22 @@ class RouteCalculatorImplTest {
     @Test
     @DisplayName("Отклоняет координату отправления за пределами допустимой широты")
     void whenOriginLatitudeIsOutOfBounds_thenThrowsException() {
-        Coordinate origin = new Coordinate(BigDecimal.valueOf(44), BigDecimal.valueOf(37));
+        Coordinate departure = new Coordinate(BigDecimal.valueOf(44), BigDecimal.valueOf(37));
         Coordinate destination = new Coordinate(BigDecimal.valueOf(56), BigDecimal.valueOf(38));
 
-        assertThatThrownBy(() -> routeCalculator.calculate(origin, destination))
+        assertThatThrownBy(() -> routeCalculator.calculate(departure, destination))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Origin or destination coordinate is out of bounds");
+                .hasMessage("Departure or destination coordinate is out of bounds");
     }
 
     @Test
     @DisplayName("Отклоняет координату назначения за пределами допустимой долготы")
     void whenDestinationLongitudeIsOutOfBounds_thenThrowsException() {
-        Coordinate origin = new Coordinate(BigDecimal.valueOf(55), BigDecimal.valueOf(37));
+        Coordinate departure = new Coordinate(BigDecimal.valueOf(55), BigDecimal.valueOf(37));
         Coordinate destination = new Coordinate(BigDecimal.valueOf(56), BigDecimal.valueOf(97));
 
-        assertThatThrownBy(() -> routeCalculator.calculate(origin, destination))
+        assertThatThrownBy(() -> routeCalculator.calculate(departure, destination))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("Origin or destination coordinate is out of bounds");
+                .hasMessage("Departure or destination coordinate is out of bounds");
     }
 }

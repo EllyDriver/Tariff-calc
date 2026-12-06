@@ -10,22 +10,22 @@ import java.util.List;
 public record CalculatePackagesRequest(
         @Schema(description = "Список упаковок отправления",
                 example = "[{\"weight\": 4056.45, \"length\": 1120, \"width\": 560, \"height\": 730}]")
-        @NotNull
+        @NotNull(message = "Information about packages cannot be null!")
         @NotEmpty
         List<CargoPackage> packages,
 
         @Schema(description = "Трехбуквенный код валюты", example = "RUB")
-        @NotNull
+        @NotNull(message = "Currency code cannot be null!")
         String currencyCode,
 
         @Schema(description = "Пункт отправления",
                 example = "[{\"latitude\": 55.446008, \"longitude\": 65.339151}]")
-        @NotNull
-        RouteCoordinate origin,
+        @NotNull(message = "Departure coordinate cannot be null!")
+        RouteCoordinate departure,
 
         @Schema(description = "Пункт прибытия",
                 example = "[{\"latitude\": 73.398660, \"longitude\": 55.027532}]")
-        @NotNull
+        @NotNull(message = "Destination coordinate cannot be null!")
         RouteCoordinate destination
 ) {
 }

@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import ru.fastdelivery.domain.common.volume.Volume;
 import ru.fastdelivery.domain.common.weight.Weight;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -11,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PackTest {
 
-    private static final Volume VOLUME = new Volume(BigInteger.valueOf(1000));
+    private static final Volume VOLUME = new Volume(BigDecimal.valueOf(1000));
 
     @Test
     void whenWeightMoreThanMaxWeight_thenThrowException() {
