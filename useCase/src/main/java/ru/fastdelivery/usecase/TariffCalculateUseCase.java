@@ -24,13 +24,13 @@ public class TariffCalculateUseCase {
      * Расчет окончательной стоимости на основе базовой стоимости
      *
      * @param shipment посылка для расчета базовой стоимости на основе веса и объема
-     * @param origin координата пункта отправления
+     * @param departure координата пункта отправления
      * @param destination координата пункта назначения
      * @return Price итоговая цена
      */
-    public Price totalCalculate(Shipment shipment, Coordinate origin, Coordinate destination) {
+    public Price totalCalculate(Shipment shipment, Coordinate departure, Coordinate destination) {
         Price basicPrice = calculate(shipment);
-        BigDecimal routeLength = routeCalculator.calculate(origin, destination);
+        BigDecimal routeLength = routeCalculator.calculate(departure, destination);
         if (routeLength.compareTo(MIN_ROUTE) <= 0) {
             return basicPrice;
         }
@@ -40,7 +40,7 @@ public class TariffCalculateUseCase {
     public Price calculate(Shipment shipment) {
         BigDecimal weightAllPackagesKg = shipment.weightAllPackages().kilograms();
         log.info("weightAllPackagesKg = {}", weightAllPackagesKg);
-        BigDecimal measureAllPackagesCubicMeters = shipment.measureAllPackages().volumeInCubicMeters();
+        BigDecimal measureAllPackagesCubicMeters = shipment.measureAllPackages().volumeCubicMeters();
         log.info("measureAllPackagesCubicMeters = {}", measureAllPackagesCubicMeters);
 
         Price minimalPrice = weightPriceProvider.minimalPrice();

@@ -41,7 +41,7 @@ class TariffCalculateUseCaseTest {
         when(weightPriceProvider.costPerKg()).thenReturn(pricePerKg);
         when(volumePriceProvider.costPerCubicMeter()).thenReturn(pricePerCubicMeter);
 
-        Shipment shipment = new Shipment(List.of(new Pack(new Weight(BigInteger.valueOf(4000)), new Volume(BigInteger.valueOf(10_000_000)))),
+        Shipment shipment = new Shipment(List.of(new Pack(new Weight(BigInteger.valueOf(4000)), new Volume(BigDecimal.valueOf(0.01)))),
                 new CurrencyFactory(code -> true).create("RUB"));
 
         Price expectedPrice = new Price(BigDecimal.valueOf(1200), currency);
@@ -66,7 +66,7 @@ class TariffCalculateUseCaseTest {
         when(weightPriceProvider.costPerKg()).thenReturn(pricePerKg);
         when(volumePriceProvider.costPerCubicMeter()).thenReturn(pricePerCubicMeter);
 
-        Shipment shipment = new Shipment(List.of(new Pack(new Weight(BigInteger.valueOf(4000)), new Volume(BigInteger.valueOf(20_000_000)))),
+        Shipment shipment = new Shipment(List.of(new Pack(new Weight(BigInteger.valueOf(4000)), new Volume(BigDecimal.valueOf(0.02)))),
                 new CurrencyFactory(code -> true).create("RUB"));
 
         Price expectedPrice = new Price(BigDecimal.valueOf(1400), currency);
@@ -126,7 +126,7 @@ class TariffCalculateUseCaseTest {
 
     private Shipment createShipment() {
         return new Shipment(
-                List.of(new Pack(new Weight(BigInteger.valueOf(1000)), new Volume(BigInteger.ZERO))),
+                List.of(new Pack(new Weight(BigInteger.valueOf(1000)), new Volume(BigDecimal.ZERO))),
                 currency);
     }
 }

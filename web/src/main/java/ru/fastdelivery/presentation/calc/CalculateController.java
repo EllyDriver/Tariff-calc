@@ -50,11 +50,11 @@ public class CalculateController {
                 })
                 .toList();
 
-        Coordinate origin = new Coordinate(request.origin().latitude(), request.origin().longitude());
+        Coordinate departure = new Coordinate(request.departure().latitude(), request.departure().longitude());
         Coordinate destination = new Coordinate(request.destination().latitude(), request.destination().longitude());
 
         Shipment shipment = new Shipment(packages, currencyFactory.create(request.currencyCode()));
-        Price totalPrice = tariffCalculateUseCase.totalCalculate(shipment, origin, destination);
+        Price totalPrice = tariffCalculateUseCase.totalCalculate(shipment, departure, destination);
         Price minPrice = tariffCalculateUseCase.minimalPrice();
         return new CalculatePackagesResponse(totalPrice, minPrice);
     }

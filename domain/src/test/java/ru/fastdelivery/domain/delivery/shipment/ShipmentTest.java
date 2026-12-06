@@ -7,13 +7,14 @@ import ru.fastdelivery.domain.common.volume.Volume;
 import ru.fastdelivery.domain.common.weight.Weight;
 import ru.fastdelivery.domain.delivery.pack.Pack;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ShipmentTest {
-    private static final Volume VOLUME = new Volume(BigInteger.valueOf(1000));
+    private static final Volume VOLUME = new Volume(BigDecimal.valueOf(1000));
     private static final Weight WEIGHT = new Weight(BigInteger.TEN);
 
     @Test
@@ -33,14 +34,14 @@ class ShipmentTest {
     @Test
     @DisplayName("При расчете объема всех упаковок возвращается корректная сумма")
     void whenMeasureVolumeAllPackage_thenReturnSum() {
-        Volume vol1 = new Volume(BigInteger.valueOf(1500));
-        Volume vol2 = new Volume(BigInteger.valueOf(500));
+        Volume vol1 = new Volume(BigDecimal.valueOf(1500));
+        Volume vol2 = new Volume(BigDecimal.valueOf(500));
 
         List<Pack> packs = List.of(new Pack(WEIGHT, vol1), new Pack(WEIGHT, vol2));
         Shipment shipment = new Shipment(packs, new CurrencyFactory(code -> true).create("RUB"));
 
         Volume resultVolume = shipment.measureAllPackages();
 
-        assertThat(resultVolume.volumeCubicMillimeters()).isEqualByComparingTo(BigInteger.valueOf(2000));
+        assertThat(resultVolume.volumeCubicMeters()).isEqualByComparingTo(BigDecimal.valueOf(2000));
     }
 }
